@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Locker</title>
+</head>
+{% include 'customer_header.html' %}
+<body>
+  <section class="banner_area">
+    <div class="banner_inner d-flex align-items-center">
+      <div class="overlay bg-parallax" data-stellar-ratio="0.9" data-stellar-vertical-offset="0" data-background=""></div>
+      <div class="container">
+        <div class="banner_content text-center">
+          <h2>Book Lockers</h2>
+          <div class="page_link">
+            <a>Home</a>
+            <a>Book Locker</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact_area p_120">
+    <div class="container">
+      {% if error %}
+        <h3 style="color:red">{{ error }}</h3>
+      {% endif %}
+      {% if success %}
+        <h3 style="color:green">{{ success }}</h3>
+      {% endif %}
+
+      <div class="row">
+        <div class="col-lg-12">
+          <form class="row customer_form" action="" method="post" id="customerForm" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="hidden" id="max_capacity" value="{{ locker.capacity }}">
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" class="form-control" id="email" name="email" value="{{email}}" required readonly>
+              </div>
+              <div class="form-group">
+                <label>Name</label>
+                <input type="text" class="form-control" id="name" name="name" required>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Locker Id</label>
+                <input type="number" class="form-control" id="locker_id" name="locker_id" value="{{locker.id}}" readonly required>
+              </div>
+              <div class="form-group">
+                <label>Start Date Time</label>
+                <input type="datetime-local" class="form-control" id="start_datetime" name="start_datetime" required>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Aadhar</label>
+                <input type="number" class="form-control" id="aadhar" minlength="12" maxlength="12" name="aadhar_no" required>
+              </div>
+              <div class="form-group">
+                <label>Aadhar Pic</label>
+                <input type="file" class="form-control" id="aadhar_pic" name="aadhar_pic" required>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>No Of Hours</label>
+                <input type="number" class="form-control" name="no_of_hours" id="no_of_hours" required>
+              </div>
+              <div class="form-group">
+                <label>Expected Date Time</label>
+                <input type="datetime-local" class="form-control" id="expected_datetime" name="expected_datetime" readonly required>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Mobile Number</label>
+                <input type="text" class="form-control" id="number" name="number" pattern="[6-9]{1}[0-9]{9}" title="Phone Number With 6,7,8,9 And Remaining 9 Digits With 0-9" required>
+              </div>
+              <div class="form-group">
+                <label>Capacity</label>
+                <input type="number" class="form-control" id="capacity" name="capacity" required>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Description</label>
+                <textarea class="form-control" name="description" id="description" rows="1" required></textarea>
+              </div>
+              <div class="form-group">
+                <label>Image</label>
+                <input type="file" class="form-control" id="image" name="image" required>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                     <label>Total Cost</label><br>
+                      <big><big><big><input type="number" value="&#8377;" name="total_cost" id="total_cost" readonly class="form-control"></big></big></big>
+                </div>
+            </div>
+
+            <div class="col-md-12 text-left"><br>
+              <button type="submit" class="btn submit_btn">Book</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const costPerHour = {{ locker.cost_per_hour|default:0 }};
+
+
+    function calculateTotalCost() {
+        const noOfHours = parseFloat(document.getElementById('no_of_hours').value);
+        if (!isNaN(noOfHours) && noOfHours > 0) {
+            const totalCost = noOfHours * costPerHour;
+            document.getElementById('total_cost').value = totalCost.toFixed(2);
+        } else {
+            document.getElementById('total_cost').value = '';
+        }
+    }
+
+    function updateExpectedDateTime() {
+        const startDateTime = document.getElementById('start_datetime').value;
+        const noOfHours = parseInt(document.getElementById('no_of_hours').value);
+
+        if (startDateTime && !isNaN(noOfHours) && noOfHours > 0) {
+            const startDate = new Date(startDateTime);
+            startDate.setHours(startDate.getHours() + noOfHours);
+
+            const year = startDate.getFullYear();
+            const month = (startDate.getMonth() + 1).toString().padStart(2, '0');
+            const day = startDate.getDate().toString().padStart(2, '0');
+            const hours = startDate.getHours().toString().padStart(2, '0');
+            const minutes = startDate.getMinutes().toString().padStart(2, '0');
+
+            const expectedDateTime = `${year}-${month}-${day}T${hours}:${minutes}`;
+            document.getElementById('expected_datetime').value = expectedDateTime;
+        }
+    }
+
+    function validateCapacity() {
+    const enteredCapacity = parseInt(document.getElementById('capacity').value);
+    const maxCapacity = parseInt(document.getElementById('max_capacity').value);
+    if (enteredCapacity > maxCapacity) {
+        alert('Entered Capacity Exceeds Available Locker Capacity! Max: ' + maxCapacity);
+        return false;
+    }
+    return true;
+}
+
+
+    document.getElementById('capacity').addEventListener('input', validateCapacity);
+    document.getElementById('start_datetime').addEventListener('change', updateExpectedDateTime);
+    document.getElementById('no_of_hours').addEventListener('input', function() {
+        calculateTotalCost();
+        updateExpectedDateTime();
+    });
+
+
+    document.getElementById('customerForm').addEventListener('submit', function(event) {
+        if (!validateCapacity()) {
+            event.preventDefault();  // Prevent form submission if capacity is invalid
+        }
+    });
+
+
+document.addEventListener('DOMContentLoaded', function () {
+    const startDateTimeInput = document.getElementById('start_datetime');
+
+    // Function to set the minimum date and time for the input
+    function setMinDateTime() {
+        const now = new Date();
+
+        // Format the current date and time to match the `datetime-local` input
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0'); // Months are zero-based
+        const day = String(now.getDate()).padStart(2, '0');
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+
+        const minDateTime = `${year}-${month}-${day}T${hours}:${minutes}`;
+        startDateTimeInput.setAttribute('min', minDateTime); // Set the `min` attribute
+    }
+
+    // Ensure that the minimum time is enforced dynamically
+    function validateDateTimeInput() {
+        const selectedDateTime = new Date(startDateTimeInput.value);
+        const now = new Date();
+
+        // If the selected datetime is earlier than the current datetime, reset the input
+        if (selectedDateTime < now) {
+            alert('You Cannot Select A Past Time.');
+            startDateTimeInput.value = '';
+        }
+    }
+
+    // Set the minimum value on page load
+    setMinDateTime();
+
+    // Update the minimum value dynamically when the field is focused
+    startDateTimeInput.addEventListener('focus', setMinDateTime);
+
+    // Validate the selected datetime when the user selects a value
+    startDateTimeInput.addEventListener('change', validateDateTimeInput);
+});
+
+function validatePhoneNumber() {
+      const phoneNumber = document.getElementById('number').value;
+      const phoneError = document.getElementById('phoneError');
+
+      // Regular expression to validate phone number (starts with 7, 8, or 9 and is 10 digits long)
+      const phoneRegex = /^[789]\d{9}$/;
+
+      if (!phoneRegex.test(phoneNumber)) {
+        phoneError.style.display = 'block';
+        return false;
+      } else {
+        phoneError.style.display = 'none';
+        return true;
+      }
+    }
+document.getElementById('number').addEventListener('input', validatePhoneNumber);
+
+  </script>
+</body>
+
+{% include 'footer.html' %}
+</html>

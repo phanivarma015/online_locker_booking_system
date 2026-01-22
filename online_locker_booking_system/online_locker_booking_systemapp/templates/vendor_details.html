@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Locker</title>
+</head>
+{% include 'admin_header.html' %}
+<body>
+    <section class="banner_area">
+        <div class="banner_inner d-flex align-items-center">
+            <div class="overlay bg-parallax" data-stellar-ratio="0.9" data-stellar-vertical-offset="0" data-background=""></div>
+            <div class="container">
+                <div class="banner_content text-center">
+                    <h2>Vendors</h2>
+                    <div class="page_link">
+                        <a>Home</a>
+                        <a>Vendors</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section><br>
+
+    &nbsp;
+
+    <section class="blog_area">
+        <div class="container">
+            <div class="row">
+                {% if not x %}
+                    <p style="color: red; text-align: center; font-size: 1.5rem;">No Data Found</p>
+                {% else %}
+                    {% for x in x %}
+                    <!-- Add margin to ensure gap between profile cards -->
+                    <div class="col-md-6 mb-4"> <!-- col-md-6 for responsiveness on smaller screens -->
+                        <div class="blog_left_sidebar">
+                            <article class="row blog_item">
+                                <div class="col-md-8">
+                                    <div class="blog_post">
+                                        <img src="{{x.profile.url}}" width="400" height="550" alt="">
+                                    </div>
+                                </div>
+                               <div class="col-md-4">
+                                   <div class="blog_info">
+                                        <div class="post_tag">
+                                        </div>
+                                        <ul class="blog_meta list">
+                                            <label style="color:red">Name</label><li><h3><strong>{{x.name}}</strong></h3></li>
+                                            <label style="color:red">Email</label><li><a href="#"><strong>{{x.email}}</strong></a></li>
+                                            <label style="color:red">Phone Number</label><li><a href="#"><strong>{{x.number}}</strong></a></li>
+                                            <label style="color:red">City</label><li><a href="#"><strong>{{x.city}}</strong></li>
+                                            <label style="color:red">Address</label><li><a href="#"><strong>{{x.address}}</strong></a></li>
+                                            <label style="color:red">Pincode</label><li><a href="#"><strong>{{x.pincode}}</strong></a></li>
+                                            <label style="color:red">Status</label><li><a href="#">   {% if x.status == "onhold" %}
+                                                                    <a href="{% url 'accept_vendors' id=x.id %}" style="color:green">Accept</a>
+                                                                    <a href="{% url 'reject_vendors' id=x.id %}" style="color:red">Reject</a>
+                                                                {% elif x.status == "accepted" %}
+                                                                        <button disabled class="btn btn-success">Accepted</button>
+                                                                    {% else %}
+                                                                        <button disabled class="btn btn-danger">Rejected</button>
+                                                                    {% endif %}
+
+                                            <i></i></a></li>
+                                        </ul>
+                                   </div>
+                               </div>
+                            </article>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+</body>
+{% include 'footer.html' %}
+</html>

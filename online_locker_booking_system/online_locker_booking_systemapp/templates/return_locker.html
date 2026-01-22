@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+{% include 'vendor_header.html' %}
+<head>
+    <meta charset="UTF-8">
+    <title>Book Locker</title>
+</head>
+<body>
+
+<section class="banner_area">
+            <div class="banner_inner d-flex align-items-center">
+            	<div class="overlay bg-parallax" data-stellar-ratio="0.9" data-stellar-vertical-offset="0" data-background=""></div>
+				<div class="container">
+					<div class="banner_content text-center">
+						<h2>Return Lockers</h2>
+						<div class="page_link">
+							<a>Home</a>
+							<a>Return Lockers</a>
+						</div>
+					</div>
+				</div>
+            </div>
+        </section>
+
+<section class="contact_area p_120">
+            <div class="container">
+                    <h3 style="color:red">{{msg}}</h3>
+                <p>
+                    {% if messages %}
+                    {% for messages in messages %}
+                    {{messages}}
+                    {% endfor %}
+                    {% endif %}
+                </p>
+
+                <div class="row">
+                    <div class="col-lg-9">
+                        <form class="row contact_form" action="" method="post" id="contactForm">
+                            {% csrf_token %}
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label><h4><strong>Email</strong></h4></label>
+                                    <input type="email" class="form-control" id="email" name="email" value="{{x.email}}" readonly required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="hidden" class="form-control" id="locker_id" name="locker_id" value="{{x.id}}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label><h4><strong>Start Datetime</strong></h4></label>
+                                    <input type="datetime-local" class="form-control" id="start_datetime" name="start_datetime" readonly value="{{x.start_datetime|date:'Y-m-d H:i:s'}}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label><h4><strong>Expected Datetime</strong></h4></label>
+                                    <input type="datetime-local" class="form-control" id="expected_datetime" name="expected_datetime" readonly value="{{x.expected_datetime|date:'Y-m-d H:i:s'}}" required>
+                                </div>
+                                 <div class="form-group">
+                                    <label><h4><strong>Total Amount</strong></h4></label>
+                                    <input type="number" class="form-control" id="total_cost" name="total_cost" readonly value="{{x.total_cost}}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label><h4><strong>Checkout Datetime</strong></h4></label>
+                                    <input type="datetime-local" class="form-control" id="checkout_datetime" name="checkout_datetime" readonly required>
+                                </div>
+                                <div class="form-group">
+                                    <label><h4><strong>Final Amount</strong></h4></label>
+                                    <input type="number" class="form-control" id="final_amount" name="final_amount" value="{{x.final_amount}}" readonly required>
+                                </div>
+
+
+                                        <div class="form-group text-left">
+                                            <button type="submit" class="btn submit_btn">Return</button>
+
+
+                            </div></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+</section>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        let checkoutField = document.getElementById("checkout_datetime");
+        let expectedField = document.getElementById("expected_datetime");
+        let finalAmountField = document.getElementById("final_amount");
+        let totalCostField = document.getElementById("total_cost"); // Fetch total cost field
+
+        function getCurrentDateTime() {
+            let now = new Date();
+            let year = now.getFullYear();
+            let month = String(now.getMonth() + 1).padStart(2, '0');
+            let day = String(now.getDate()).padStart(2, '0');
+            let hours = String(now.getHours()).padStart(2, '0');
+            let minutes = String(now.getMinutes()).padStart(2, '0');
+
+            return `${year}-${month}-${day}T${hours}:${minutes}`;
+        }
+
+        function calculateFinalAmount() {
+            let totalCost = parseFloat(totalCostField.value) || 0; // Ensure total cost is a number
+            let additionalCharge = 0;
+
+            if (expectedField.value && checkoutField.value) {
+                let expectedTime = new Date(expectedField.value);
+                let checkoutTime = new Date(checkoutField.value);
+
+                if (checkoutTime > expectedTime) {
+                    let diffMs = checkoutTime - expectedTime;
+                    let diffMinutes = Math.floor(diffMs / (1000 * 60)); // Convert milliseconds to minutes
+                    additionalCharge = diffMinutes * 2; // Charge 2 per minute
+                }
+            }
+
+            // Update final amount to be total cost + additional charge
+            finalAmountField.value = totalCost + additionalCharge;
+        }
+
+        // Set checkout datetime to current datetime
+        if (checkoutField) {
+            checkoutField.value = getCurrentDateTime();
+            calculateFinalAmount();
+        }
+
+        // Recalculate amount when checkout time is changed
+        checkoutField.addEventListener("change", calculateFinalAmount);
+    });
+</script>
+</body>
+{% include 'footer.html' %}
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Locker</title>
+    <style>
+    /* Your existing styles here... */
+    </style>
+</head>
+{% include 'customer_header.html' %}
+<body>
+    <section class="banner_area">
+        <div class="banner_inner d-flex align-items-center">
+            <div class="overlay bg-parallax" data-stellar-ratio="0.9" data-stellar-vertical-offset="0" data-background=""></div>
+            <div class="container">
+                <div class="banner_content text-center">
+                    <h2>Lockers</h2>
+                    <div class="page_link">
+                        <a>Home</a>
+                        <a>Your Lockers</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <br>&nbsp;
+
+    <section class="blog_area">
+        <div class="container">
+            <div class="row">
+                {% if x %}
+                    {% for x_item in x %}
+                    <div class="col-lg-6">
+                        <div class="blog_left_sidebar">
+                            <article class="row blog_item">
+                                <!-- Locker Details -->
+                                <div class="col-md-6 blog_info">
+                                    <div class="section-spacing">
+                                        <p class="section-title">General Information</p>
+                                        <dl class="blog_meta">
+                                            <dt>Name:</dt><dd><strong>{{ x_item.name }}</strong></dd>
+                                            <dt>Email:</dt><dd><a><strong>{{ x_item.email }}</strong></a></dd>
+                                            <dt>Capacity:</dt><dd><strong>{{ x_item.capacity }}</strong></dd>
+                                            <dt>Locker Id:</dt><dd><strong>{{ x_item.locker_id.id }}</strong></dd>
+                                        </dl>
+                                    </div>
+                                    <div class="section-spacing">
+                                        <p class="section-title">Cost</p>
+                                        <dl class="blog_meta">
+                                            <dd><strong>{{ x_item.total_cost }}</strong></dd>
+                                        </dl>
+                                    </div>
+                                    <div class="section-spacing">
+                                        <p class="section-title">Date And Time</p>
+                                        <dl class="blog_meta">
+                                            <dt>Start Datetime:</dt><dd><strong>{{ x_item.start_datetime }}</strong></dd>
+                                            <dt>Expected Datetime:</dt><dd><strong>{{ x_item.expected_datetime }}</strong></dd>
+                                        </dl>
+                                    </div>
+                                    <div class="section-spacing">
+                                        <p class="section-title">Description</p>
+                                        <p><strong>{{ x_item.description }}</strong></p>
+                                    </div>
+                                </div>
+
+                                <!-- Locker Image Section -->
+                                <div class="col-md-6 blog_post">
+                                    <img src="{{ x_item.image.url }}" class="img-fluid" alt="Locker Image"><br>
+                                    <h3 style="color:green; padding: 10px 20px; border: 2px solid #007bff; border-radius: 10px; background-color: #f7f7f7; display: inline-block; font-weight: bold;">
+                                        {{ x_item.status }}
+                                    </h3>
+                                    <br>&nbsp;
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+<div style="width: 100%; display: flex; justify-content: center; align-items: center; text-align: center;">
+    <h2 style="color:red;">No Data Found</h2>
+</div>
+
+                <br><br>
+{% endif %}
+
+
+            </div>
+        </div>
+    </section>
+</body>
+{% include 'footer.html' %}
+</html>

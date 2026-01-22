@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+{% load static %}
+{% include 'header.html' %}
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="icon" href="{% static 'img/h1.jpg' %}" type="image/jpg">
+    <title>About Us - Online Locker Booking</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+    <style>
+        .highlight {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .highlight h4 {
+            color: #ff5733;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .highlight p {
+            color: #333;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <section class="banner_area">
+        <div class="banner_inner d-flex align-items-center">
+            <div class="overlay bg-parallax"></div>
+            <div class="container">
+                <div class="banner_content text-center">
+                    <h2>About Us</h2>
+                    <div class="page_link">
+                        <a>Home</a>
+                        <a>About Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="concept_area">
+        <div class="box_1620">
+            <div class="row m0">
+                <div class="left_img">
+                    <img src="{% static 'img/h2.jpg' %}" alt="">
+                </div>
+                <div class="right_text">
+                    <div class="concept_text row m0">
+                        <div class="concept_text_inner"><br>
+                            <h4>Effortless Online Locker Booking</h4>
+                            <p>Our online locker booking system provides a seamless and secure way to reserve storage lockers from the comfort of your home or office. Whether you need a locker for personal storage, travel, or business purposes, our platform ensures quick and easy reservations.
+                            With real-time availability updates, digital access codes, and automated booking confirmations, we make sure your belongings are safe and accessible whenever you need them.</p>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="features_area p_120">
+        <div class="container">
+            <div class="main_title">
+                <h2>Why Choose Our Locker Booking System?</h2>
+            </div>
+            <div class="row feature_inner">
+                <div class="col-lg-4 col-md-6 highlight">
+                    <h4>Secure and Reliable</h4>
+                    <p>Our lockers are equipped with advanced security measures, including encrypted digital locks and 24/7 surveillance, ensuring the safety of your belongings.</p>
+                </div>
+                <div class="col-lg-4 col-md-6 highlight">
+                    <h4>Easy Online Booking</h4>
+                    <p>Reserve a locker in just a few clicks through our user-friendly platform. Check availability, make payments, and receive instant confirmation.</p>
+                </div>
+                <div class="col-lg-4 col-md-6 highlight">
+                    <h4>Flexible Rental Options</h4>
+                    <p>Choose from hourly, daily, weekly, or monthly locker rentals based on your needs, with transparent pricing and no hidden fees.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="locker_details p_120">
+        <div class="container">
+            <div class="main_title">
+                <h2>Locker Specifications</h2>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <h4>Locker Sizes</h4>
+                    <ul>
+                        <li>Small: 12" x 12" x 18" (Ideal for personal items and documents)</li>
+                        <li>Medium: 18" x 18" x 24" (Perfect for small luggage and valuable items)</li>
+                        <li>Large: 24" x 24" x 36" (Suitable for large bags and storage needs)</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6">
+                    <h4>Access and Security</h4>
+                    <ul>
+                        <li>Keyless digital access with unique PIN codes</li>
+                        <li>24/7 surveillance and monitoring</li>
+                        <li>Automatic locker assignment for a hassle-free experience</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="{% static 'js/jquery-3.2.1.min.js' %}"></script>
+    <script src="{% static 'js/popper.js' %}"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'js/theme.js' %}"></script>
+</body>
+{% include 'footer.html' %}
+</html>

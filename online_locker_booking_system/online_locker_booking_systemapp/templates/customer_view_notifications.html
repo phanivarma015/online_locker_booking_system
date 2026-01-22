@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Locker</title>
+</head>
+{% include 'customer_header.html' %}
+<body>
+    <section class="banner_area">
+        <div class="banner_inner d-flex align-items-center">
+            <div class="overlay bg-parallax" data-stellar-ratio="0.9" data-stellar-vertical-offset="0" data-background=""></div>
+            <div class="container">
+                <div class="banner_content text-center">
+                    <h2>View Notifications</h2>
+                    <div class="page_link">
+                        <a>Home</a>
+                        <a>View Notifications</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact_area p_120">
+        <div class="container">
+            <h3 style="color:red">{{ msg }}</h3>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <table border="2" class="table table-bordered">
+                        <tr>
+                            <th>Id</th>
+                            <th>Title</th>
+                            <th>Description</th>
+                            <th>Date/Time</th>
+                        </tr>
+                        {% if details %}
+                            {% for x in details %}
+                            <tr>
+                                <td>{{ x.id }}</td>
+                                <td>{{ x.title }}</td>
+                                <td>{{ x.description }}</td>
+                                <td>{{ x.date_time }}</td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center">No data found</td>
+                            </tr>
+                        {% endif %}
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+{% include 'footer.html' %}
+</html>

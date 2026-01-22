@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Locker</title>
+</head>
+{% include 'vendor_header.html' %}
+<body>
+        <section class="banner_area">
+            <div class="banner_inner d-flex align-items-center">
+            	<div class="overlay bg-parallax" data-stellar-ratio="0.9" data-stellar-vertical-offset="0" data-background=""></div>
+				<div class="container">
+					<div class="banner_content text-center">
+						<h2>View Lockers</h2>
+						<div class="page_link">
+							<a>Home</a>
+							<a>View Lockers</a>
+						</div>
+					</div>
+				</div>
+            </div>
+        </section>
+
+<br>&nbsp;
+
+    {% if x %}
+        {% for x in x %}
+        <section class="blog_area">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="blog_left_sidebar">
+                            <article class="row blog_item">
+                                <div class="col-md-4">
+                                   <div class="blog_info">
+                                        <div class="post_tag">
+
+                                        </div>
+                                        <ul class="blog_meta list" style="margin-top:-40px;">
+                                            <label><b>Title</b></label><li><h2><strong>{{x.title}}</strong></h2></li>
+                                            <label><b>Email</b></label><li><a href="#"><strong>{{x.email}}</strong></a></li>
+                                            <label><b>Capacity</b></label><li><a href="#"><strong>{{x.capacity}}</strong></a></li>
+                                            <label><b>Locker Type</b></label><li><a href="#"><strong>{{x.locker_type}}</strong></a></li>
+                                            <label><b>Cost Per Hour</b></label><li><a href="#"><strong>{{x.cost_per_hour}}</strong></a></li>
+                                            <label><b>Phone Number</b></label><li><a href="#"><strong>{{x.number}}</strong></a></li>
+                                            <label><b>City</b></label><li><a href="#"><strong>{{x.city}}</strong></a></li>
+                                            <label><b>Description</b></label><li><a href="#"><strong>{{x.description}}</strong></a></li>
+                                            <label><b>Address</b></label><li><a href="#"><strong>{{x.address}}</strong></a></li>
+
+                                        </ul>
+                                   </div>
+                               </div>
+                                <div class="col-md-8">
+                                    <div class="blog_post">
+                                        <img src="{{x.image.url}}" height="620" width="550" alt="">
+                                    </div>
+                                </div>
+                                   <button type="button" class="btn submit_btn"><a href="{% url 'view_vendor_bookings' id=x.id %}">View Bookings</button>
+
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        {% endfor %}
+    {% else %}
+        <h2 align="center" style="color:red">No Lockers Booked</h2>
+    {% endif %}
+
+</body>
+{% include 'footer.html' %}
+</html>

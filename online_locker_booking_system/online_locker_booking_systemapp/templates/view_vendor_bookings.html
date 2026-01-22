@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Locker</title>
+</head>
+{% include 'vendor_header.html' %}
+<body>
+        <section class="banner_area">
+            <div class="banner_inner d-flex align-items-center">
+            	<div class="overlay bg-parallax" data-stellar-ratio="0.9" data-stellar-vertical-offset="0" data-background=""></div>
+				<div class="container">
+					<div class="banner_content text-center">
+						<h2>My Bookings</h2>
+						<div class="page_link">
+							<a>Home</a>
+							<a>My Bookings</a>
+						</div>
+					</div>
+				</div>
+            </div>
+        </section>
+
+<br>&nbsp;
+
+    <table class="table table-responsive">
+        <thead class="thead-dark">
+        <tr>
+        <th>Locker Id</th>
+        <th>Email</th>
+        <th>Name</th>
+        <th>Aadhar No</th>
+        <th>Capacity</th>
+        <th>Mobile Number</th>
+        <th>Start DateTime</th>
+        <th>Expected DateTime</th>
+        <th>No Of Hours</th>
+        <th>Total Cost</th>
+        <th>Description</th>
+         <th>CheckOut DateTime </th>
+        <th>Final Amount</th>
+        <th>Status</th>
+        </tr>
+        </thead>
+
+        {% if x %}
+            {% for x in x %}
+                <tr>
+                    <td>{{x.locker_id.id}}</td>
+                    <td>{{x.email}}</td>
+                    <td>{{x.name}}</td>
+                    <td>{{x.aadhar_no}}</td>
+                    <td>{{x.capacity}}</td>
+                    <td>{{x.number}}</td>
+                    <td>{{x.start_datetime}}</td>
+                    <td>{{x.expected_datetime}}</td>
+                    <td>{{x.no_of_hours}}</td>
+                    <td>{{x.total_cost}}</td>
+                    <td>{{x.description}}</td>
+                    <td>{{x.checkout_datetime}}</td>
+                    <td>{{x.final_amount}}</td>
+                    <td>
+                        {% if x.status == "Draft" %}
+                            <a href="{% url 'accept_customer_lockers' id=x.id %}" style="color:green">Accept</a>
+                            <a href="{% url 'reject_customer_lockers' id=x.id %}" style="color:red">Reject</a>
+                        {% elif x.status == "accepted" %}
+                            <a href="{% url 'return_locker' id=x.id %}" class="btn submit_btn">Return</a>
+                        {% elif x.status == "Returned" %}
+                            <a class="btn submit_btn">Returned</a>
+                        {% else %}
+                            <a class="btn submit_btn">Rejected</a>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="13" class="text-center" style="color: red;">
+                   <h2> No Data Found </h2>
+                </td>
+            </tr>
+        {% endif %}
+    </table>
+
+<br><br>
+</body>
+{% include 'footer.html' %}
+</html>

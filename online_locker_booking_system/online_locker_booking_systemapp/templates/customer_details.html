@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Locker</title>
+</head>
+{% include 'admin_header.html' %}
+<body>
+        <section class="banner_area">
+            <div class="banner_inner d-flex align-items-center">
+            	<div class="overlay bg-parallax" data-stellar-ratio="0.9" data-stellar-vertical-offset="0" data-background=""></div>
+				<div class="container">
+					<div class="banner_content text-center">
+						<h2>Customers</h2>
+						<div class="page_link">
+							<a>Home</a>
+							<a>Customers</a>
+						</div>
+					</div>
+				</div>
+            </div>
+        </section>
+
+&nbsp;<br>
+    {% for x in x %}
+    <section class="blog_area">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="blog_left_sidebar">
+                            <article class="row blog_item">
+                                <div class="col-md-6">
+                                    <div class="blog_post">
+                                        <img src="{{x.profile.url}}" height="550" width="500" alt="">
+                                        <div class="blog_details">
+
+                                        </div>
+                                    </div>
+                                </div>
+                               <div class="col-md-6">
+                                   <div class="blog_info">
+                                        <div class="post_tag">
+
+                                        </div>
+                                        <ul class="blog_meta list">
+                                            <label style="color:red">Name:</label><li><h2><strong>{{x.name}}</strong></h2></li>
+                                            <label style="color:red">Email:</label><li><a><strong>{{x.email}}</strong></a></li>
+                                            <label style="color:red">Phone Number:</label><li><a><strong>{{x.number}}</strong></a></li>
+                                            <label style="color:red">City:</label><li><a><strong>{{x.city}}</strong></li>
+                                            <label style="color:red">Address:</label><li><a><strong>{{x.address}}</strong></a></li>
+                                            <label style="color:red">Pincode:</label><li><a><strong>{{x.pincode}}</strong></a></li>
+                                            <label style="color:red">Status:</label><li><a>   {% if x.status == "onhold" %}
+                                                                   <button> <a href="{% url 'accept_customers' id=x.id %}" style="color:green">Accept</a></button>
+                                                                    <button><a href="{% url 'reject_customers' id=x.id %}" style="color:red">Reject</a></button>
+                                                                {% elif x.status == "accepted" %}
+                                                                        <button disabled class="btn btn-success">Accepted</button>
+                                                                    {% else %}
+                                                                        <button disabled class="btn btn-danger">Rejected</button>
+                                                                    {% endif %}
+
+                                            <i></i></a></li>
+                                        </ul>
+                                   </div>
+                               </div>
+
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+    {% endfor %}
+
+</body>
+{% include 'footer.html' %}
+</html>

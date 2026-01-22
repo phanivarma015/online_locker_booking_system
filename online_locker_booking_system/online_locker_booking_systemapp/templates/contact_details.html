@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Locker</title>
+    {% include 'admin_header.html' %}
+</head>
+<body>
+
+    <section class="banner_area">
+        <div class="banner_inner d-flex align-items-center">
+            <div class="overlay bg-parallax" data-stellar-ratio="0.9" data-stellar-vertical-offset="0" data-background=""></div>
+            <div class="container">
+                <div class="banner_content text-center">
+                    <h2>Contacts</h2>
+                    <div class="page_link">
+                        <a>Home</a>
+                        <a>Contacts</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact_area">
+        <div class="container">
+            <h3>{{ msg }}</h3>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr class="table-danger">
+                                <th>Id</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Subject</th>
+                                <th>Message</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if details %}
+                                {% for x in details %}
+                                <tr>
+                                    <td>{{ x.id }}</td>
+                                    <td>{{ x.name }}</td>
+                                    <td>{{ x.email }}</td>
+                                    <td>{{ x.subject }}</td>
+                                    <td>{{ x.message }}</td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center">No data found in the table</td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% include 'footer.html' %}
+</body>
+</html>

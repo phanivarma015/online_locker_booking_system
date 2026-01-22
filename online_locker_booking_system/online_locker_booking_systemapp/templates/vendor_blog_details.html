@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Locker</title>
+</head>
+{% include 'customer_header.html' %}
+<body>
+        <section class="banner_area">
+            <div class="banner_inner d-flex align-items-center">
+            	<div class="overlay bg-parallax" data-stellar-ratio="0.9" data-stellar-vertical-offset="0" data-background=""></div>
+				<div class="container">
+					<div class="banner_content text-center">
+						<h2>Blogs</h2>
+						<div class="page_link">
+							<a>Home</a>
+							<a>Blogs</a>
+						</div>
+					</div>
+				</div>
+            </div>
+        </section><br>
+
+&nbsp;
+
+    <section class="blog_area">
+        <div class="container">
+            <div class="row">
+                {% if not x %}
+                    <p style="color: red; text-align: center; font-size: 1.5rem;">No Data Found</p>
+                {% else %}
+                    {% for x in x %}
+                        <!-- Add margin to ensure gap between profile card -->
+                        <div class="col-md-6 mb-4"> <!-- col-md-6 for responsiveness on smaller screens -->
+                            <div class="blog_left_sidebar">
+                                <article class="row blog_item">
+                                    <div class="col-md-8">
+                                        <div class="blog_post">
+                                            <img src="{{x.image.url}}" width="350" height="350" alt="">
+                                        </div>
+                                    </div>
+                                   <div class="col-md-4">
+                                       <div class="blog_info">
+                                            <div class="post_tag">
+                                            </div>
+                                            <ul class="blog_meta list">
+                                                <label><b><u>Email</u></b></label><li><strong>{{x.email}}</strong></li>
+                                                <label><b><u>Title</u></b></label><li><strong>{{x.title}}</strong></li>
+                                                <label><b><u>Description</u></b></label><li><strong>{{x.description}}</strong></li>
+                                                <label><b><u>Date And Time</u></b></label><li>{{x.date_time}}</li>
+                                            </ul>
+                                       </div>
+                                   </div>
+                                </article>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+</body>
+{% include 'footer.html' %}
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+{% include 'vendor_header.html' %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Locker</title>
+</head>
+<body>
+        <section class="banner_area">
+            <div class="banner_inner d-flex align-items-center">
+            	<div class="overlay bg-parallax" data-stellar-ratio="0.9" data-stellar-vertical-offset="0" data-background=""></div>
+				<div class="container">
+					<div class="banner_content text-center">
+						<h2>My Profile</h2>
+						<div class="page_link">
+							<a>Home</a>
+							<a>My Profile</a>
+						</div>
+					</div>
+				</div>
+            </div>
+        </section><br>
+
+&nbsp;<section class="blog_area">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="blog_left_sidebar">
+                            <article class="row blog_item">
+                                <div class="col-md-6">
+                                    <div class="blog_post">
+                                        <img src="{{x.profile.url}}" height="600" alt="">
+                                        <div class="blog_details">
+                                            <a href="single-blog.html" class="blog_btn"></a>
+                                        </div>
+                                    </div>
+                                </div>
+                               <div class="col-md-6">
+                                   <div class="blog_info">
+                                        <div class="post_tag">
+
+                                        </div>
+                                        <ul class="blog_meta list">
+                                            <label style="color:red">Name</label><li><h2><strong>{{x.name}}</strong></h2></li>
+                                            <label style="color:red">Email</label><li><a><strong>{{x.email}}</strong></a></li>
+                                            <label style="color:red">Phone Number</label><li><a><strong>{{x.number}}</strong></a></li>
+                                            <label style="color:red">City</label> <li><a><strong>{{x.city}}</strong></li>
+                                            <label style="color:red">Address</label><li><a><strong>{{x.address}}</strong></a></li>
+                                            <label style="color:red">Pincode</label><li><a><strong>{{x.pincode}}</strong></a></li>
+                                            <label style="color:red">Status</label><li><a>{{x.status}}<i></i></a></li>
+                                            <button class="btn submit_btn"><li style="color:red"><a href="{% url 'edit_vendor_profile' id=x.id %}">Update</a></li></button>
+                                        </ul>
+                                   </div>
+                               </div>
+
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+</body>
+{% include 'footer.html' %}
+</html>

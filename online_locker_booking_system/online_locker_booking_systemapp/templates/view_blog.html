@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Locker</title>
+</head>
+{% include 'vendor_header.html' %}
+<body>
+        <section class="banner_area">
+            <div class="banner_inner d-flex align-items-center">
+            	<div class="overlay bg-parallax" data-stellar-ratio="0.9" data-stellar-vertical-offset="0" data-background=""></div>
+				<div class="container">
+					<div class="banner_content text-center">
+						<h2>Blogs</h2>
+						<div class="page_link">
+							<a>Home</a>
+							<a>Blogs</a>
+						</div>
+					</div>
+				</div>
+            </div>
+        </section><br>
+
+&nbsp;
+
+    <section class="blog_area">
+        <div class="container">
+            <div class="row">
+                {% if x %}
+                    {% for x in x %}
+                        <!-- Add margin to ensure gap between profile cards -->
+                        <div class="col-md-6 mb-4"> <!-- col-md-6 for responsiveness on smaller screens -->
+                            <div class="blog_left_sidebar">
+                                <article class="row blog_item">
+                                    <div class="col-md-9">
+                                        <div class="blog_post">
+                                            <img src="{{x.image.url}}" width="400" height="400" alt="">
+                                        </div>
+                                    </div>
+                                   <div class="col-md-3">
+                                       <div class="blog_info">
+                                            <div class="post_tag">
+                                            </div>
+                                            <ul class="blog_meta list">
+                                                <label><b><u>Email</u></b></label><li><strong>{{x.email}}</strong></li>
+                                                <label><b><u>Title</u></b></label><li><strong>{{x.title}}</strong></li>
+                                                <label><b><u>Description</u></b></label><li><strong>{{x.description}}</strong></li>
+                                                <label><b><u>Date And Time</u></b></label><li>{{x.date_time}}</li>
+                                                <button class="btn submit_btn"><li class=""><a href="{% url 'delete_blog' id=x.id %}" onclick="return confirm('Are You Sure Want To Delete');" style="color:red">Delete</a></li></button>
+                                            </ul>
+                                       </div>
+                                   </div>
+                                </article>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-12 text-center" style="color: red;">
+                        <h2 align="center">No Data Found</h2><br>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+</body>
+{% include 'footer.html' %}
+</html>

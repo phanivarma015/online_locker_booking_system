@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+{% include 'vendor_header.html' %}
+<head>
+    <meta charset="UTF-8">
+    <title>Book Locker</title>
+    <style>
+        /* Further reduce the space between form fields */
+        .form-control {
+            margin-bottom: 3px; /* Reduce the gap between input fields */
+            padding: 4px; /* Tightens padding inside the fields */
+        }
+
+        textarea.form-control {
+            margin-bottom: 3px; /* Reduces the gap between textarea and other fields */
+            padding: 4px; /* Tightens padding inside the textarea */
+        }
+
+        .contact_area .row {
+            margin-top: 8px; /* Further reduces space around the form */
+        }
+
+        .submit_btn {
+            margin-top: 5px; /* Further tightens the space above the submit button */
+        }
+
+        .container {
+            padding-top: 15px; /* Adjust top padding to further reduce space */
+        }
+    </style>
+</head>
+<body>
+<section class="banner_area">
+    <div class="banner_inner d-flex align-items-center">
+        <div class="overlay bg-parallax" data-stellar-ratio="0.9" data-stellar-vertical-offset="0" data-background=""></div>
+        <div class="container">
+            <div class="banner_content text-center">
+                <h2>Blog</h2>
+                <div class="page_link">
+                    <a>Home</a>
+                    <a>Blog</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="contact_area p_120">
+    <div class="container">
+        <h3 style="color:red">{{ msg }}</h3>
+
+        <div class="row">
+            <div class="col-lg-6">
+                <form action="" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <label for="email">Email:</label><br>
+                    <input type="email" class="form-control" id="email" name="email" value="{{ email }}" readonly><br>
+
+                    <label for="title">Title:</label><br>
+                    <input type="text" class="form-control" id="title" name="title" required><br>
+
+                    <label>Description:</label><br>
+                    <textarea rows="3" class="form-control" name="description" required></textarea><br>
+
+                    <label>Blog Photo</label><br>
+                    <input type="file" id="image" name="image" class="form-control" required><br>
+
+                    <input type="submit" value="Submit" class="btn submit_btn">
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+</body>
+{% include 'footer.html' %}
+</html>

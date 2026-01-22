@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Locker</title>
+    <style>
+        /* General styles for borders, padding, and spacing */
+        .blog_item {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 40px; /* Increased space between lockers */
+            padding: 20px; /* Adjusted padding */
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Style for the text section */
+        .blog_info {
+            flex: 1;
+            padding-right: 20px;
+        }
+
+        /* Style for the image section */
+        .blog_post {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .blog_post img {
+            max-width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        /* Styling the metadata */
+        .blog_meta dt {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #007bff;  /* Updated to match section title color */
+        }
+
+        .blog_meta dd {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        /* Styling all section headings */
+        .section-title {
+            font-family: Arial, sans-serif; /* Define the font */
+            font-size: 1.5rem;  /* Consistent font size for all section titles */
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: red; /* Changed to red */
+        }
+
+        /* Button styling */
+        .book-button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .book-button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .blog_item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .blog_info {
+                padding-right: 0;
+                margin-bottom: 20px;
+            }
+
+            .blog_post {
+                width: 100%;
+            }
+        }
+
+        /* Style for the "No Data Found" message */
+        .no-data {
+            color: red;
+            text-align: center;
+            font-size: 1.5rem;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+{% include 'customer_header.html' %}
+<body>
+    <section class="banner_area">
+        <div class="banner_inner d-flex align-items-center">
+            <div class="overlay bg-parallax" data-stellar-ratio="0.9" data-stellar-vertical-offset="0" data-background=""></div>
+            <div class="container">
+                <div class="banner_content text-center">
+                    <h2>Lockers</h2>
+                    <div class="page_link">
+                        <a href="#">Home</a>
+                        <a href="#">Lockers</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <br><br><section class="blog_area">
+        <div class="container">
+            <div class="row">
+                {% if not x %}
+                    <h2 class="no-data">No Data Found</h2>
+                {% else %}
+                    {% for x in x %}
+                    <div class="col-lg-6">
+                        <div class="blog_left_sidebar">
+                            <article class="row blog_item">
+                                <!-- Locker Details -->
+                                <div class="col-md-6 blog_info">
+                                    <div class="section-spacing">
+                                        <p class="section-title">General Information</p>
+                                        <dl class="blog_meta">
+                                            <dt>Title:</dt><dd><strong>{{x.title}}</strong></dd>
+                                            <dt>Email:</dt><dd><a><strong>{{x.email}}</strong></a></dd>
+                                            <dt>Capacity:</dt><dd><strong>{{x.capacity}}</strong></dd>
+                                            <dt>Locker Type:</dt><dd><strong>{{x.locker_type}}</strong></dd>
+                                        </dl>
+                                    </div>
+
+                                    <div class="section-spacing">
+                                        <p class="section-title">Cost</p>
+                                        <dl class="blog_meta">
+                                            <dt></dt><dd><strong>{{x.cost_per_hour}}</strong></dd>
+                                        </dl>
+                                    </div>
+
+                                    <div class="section-spacing">
+                                        <p class="section-title">Location</p>
+                                        <dl class="blog_meta">
+                                            <dt>City:</dt><dd><strong>{{x.city}}</strong></dd>
+                                            <dt>Address:</dt><dd><strong>{{x.address}}</strong></dd>
+                                        </dl>
+                                    </div>
+
+                                    <div class="section-spacing">
+                                        <p class="section-title">Description</p>
+                                        <p><strong>{{x.description}}</strong></p>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 blog_post">
+                                    <img src="{{x.image.url}}" class="img-fluid" alt="Locker Image">
+                                    <a href="{% url 'book' id=x.id %}" class="book-button">Book Locker</a>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </section>
+</body>
+{% include 'footer.html' %}
+</html>
